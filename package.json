@@ -1,0 +1,53 @@
+{
+  "name": "memo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "vitest run",
+    "prove": "vitest run tests/features/memos/store.property.test.ts",
+    "prove:lean": "cd proof && mise exec -- lake build",
+    "check": "oxlint --deny-warnings && oxfmt --check && tsc --noEmit && tsc --noEmit -p tsconfig.test.json && node scripts/check-constraints.mjs && vitest run",
+    "verify": "node verify/run.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "4.7.0",
+    "fast-check": "^4.11.0",
+    "jsdom": "26.1.0",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "playwright": "1.56.1",
+    "tsrs": "^7.1.0-beta.tsrs5",
+    "typescript": "5.9.3",
+    "vite": "6.4.1",
+    "vitest": "3.2.4"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scriptComments": {
+    "dev": "Vite の開発サーバーを起動する。ブラウザでメモアプリを開く。",
+    "build": "製品コードの型を検査してから、Vite で本番用のファイルを出力する。",
+    "lint": "oxlint で静的解析する。警告も失敗にする。",
+    "format": "oxfmt でソースを整形する。",
+    "format:check": "整形が揃っているかを検査する。ファイルは書き換えない。",
+    "test": "画面操作と保存の単体テストを実行する。",
+    "prove": "memoStore の作成、更新、削除を、生成した入力で繰り返し検査する。",
+    "prove:lean": "Lean で、保存の規則とスワイプの 80px 判定の証明をビルドする。",
+    "check": "lint、整形、製品とテストの型、制約、単体テストをまとめて実行する。",
+    "verify": "Chromium で機能マップの操作を辿り、スクリーンショットを verify/evidence に残す。"
+  }
+}

@@ -1,0 +1,6 @@
+name = "MemoProof"
+version = "0.1.0"
+defaultTargets = ["MemoProof"]
+
+[[lean_lib]]
+name = "MemoProof"

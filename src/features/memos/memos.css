@@ -1,0 +1,392 @@
+:root {
+  color-scheme: dark;
+  color: #f5f5f7;
+  background: #1c1c1e;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "Yu Gothic", sans-serif;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #1c1c1e;
+}
+
+#root {
+  min-height: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+button:focus-visible {
+  outline: 2px solid #0a84ff;
+  outline-offset: 2px;
+}
+
+.notes-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  background: #1c1c1e;
+  color: #f5f5f7;
+}
+
+.notes-window {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.notes-split {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: #1c1c1e;
+}
+
+.list-sheet {
+  width: 300px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #1c1c1e;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.list-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 16px 8px;
+}
+
+.list-head h1,
+.note-toolbar h1 {
+  margin: 0;
+}
+
+.list-head h1 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.list-count {
+  margin: 2px 0 0;
+  color: #8e8e93;
+  font-size: 12px;
+}
+
+.list-head .create-button {
+  margin-top: 1px;
+  color: #f5f5f7;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.memo-groups {
+  overflow: auto;
+  flex: 1;
+  padding-bottom: 24px;
+}
+
+.day-label {
+  margin: 14px 18px 6px;
+  color: #8e8e93;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.memo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px;
+}
+
+.memo-list li {
+  position: relative;
+  overflow: hidden;
+  margin: 1px 0;
+  border-radius: 10px;
+}
+
+.memo-list li::after {
+  content: "削除";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 84px;
+  padding-right: 14px;
+  background: #ff453a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.memo-swipe {
+  position: relative;
+  z-index: 1;
+  padding: 8px 10px 9px;
+  border-radius: 10px;
+  background: #1c1c1e;
+  box-shadow: 0 0 0 1px #1c1c1e;
+  touch-action: pan-y;
+}
+
+.memo-list li.is-selected .memo-swipe {
+  background: #3a3a3c;
+  box-shadow: 0 0 0 1px #3a3a3c;
+}
+
+.memo-list li:not(.is-selected) .memo-swipe:hover {
+  background: #2c2c2e;
+}
+
+button.choose {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  font-weight: 400;
+  text-align: left;
+  color: inherit;
+}
+
+.memo-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+}
+
+.memo-title {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.memo-sub {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  color: #98989d;
+  font-size: 12px;
+}
+
+.memo-sub time {
+  flex: none;
+}
+
+.memo-body,
+.preview-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note-pane {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #1c1c1e;
+}
+
+.note-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 52px;
+  padding: 8px 12px 8px 16px;
+}
+
+.note-toolbar h1 {
+  color: #8e8e93;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+button.text-action:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+button.text-action {
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: transparent;
+  color: #d1d1d6;
+  font-size: 14px;
+}
+
+button.text-action.primary {
+  color: #0a84ff;
+  font-weight: 600;
+}
+
+.preview,
+.editor-fields {
+  padding: 4px 36px 48px;
+}
+
+.preview {
+  overflow: auto;
+  flex: 1;
+}
+
+.note-date {
+  margin: 16px 0 22px;
+  color: #8e8e93;
+  font-size: 12px;
+  text-align: center;
+}
+
+.preview h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.preview-body {
+  margin: 8px 0 0;
+  color: #f5f5f7;
+  font-size: 17px;
+}
+
+.editor-fields {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.editor-fields label {
+  display: block;
+}
+
+.editor-fields input,
+.editor-fields textarea {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  outline: none;
+  caret-color: #ffd60a;
+}
+
+.editor-fields input {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.editor-fields textarea {
+  min-height: 46vh;
+  margin-top: 8px;
+  color: #f5f5f7;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.45;
+  resize: none;
+}
+
+.editor-fields input::placeholder,
+.editor-fields textarea::placeholder {
+  color: #8e8e93;
+  opacity: 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.empty {
+  margin: 28px 16px 0;
+  color: #aeaeb2;
+  font-size: 14px;
+}
+
+.missing-pane {
+  align-items: flex-start;
+  padding: 28px 24px;
+  gap: 8px;
+}
+
+.missing-pane .empty {
+  margin: 8px 0 0;
+}
+
+.error {
+  margin: 10px 0 0;
+  color: #ff6961;
+  font-size: 13px;
+}
+
+@media (max-width: 860px) {
+  .list-sheet {
+    width: 240px;
+  }
+
+  .preview,
+  .editor-fields {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .list-sheet {
+    width: min(46vw, 240px);
+  }
+}

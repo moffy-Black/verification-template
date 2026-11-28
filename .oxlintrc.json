@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc", "jsx-a11y", "vitest"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "browser": true
+  },
+  "options": {
+    "typeAware": true
+  },
+  "ignorePatterns": ["dist", "verify/evidence"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  },
+  "overrides": [
+    {
+      "files": ["scripts/**/*.mjs", "verify/**/*.mjs", "vite.config.ts"],
+      "env": {
+        "node": true
+      }
+    }
+  ]
+}

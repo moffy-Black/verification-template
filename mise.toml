@@ -1,0 +1,6 @@
+[settings]
+lockfile = false
+
+[tools]
+node = "26"
+"github:leanprover/lean4" = "latest"
