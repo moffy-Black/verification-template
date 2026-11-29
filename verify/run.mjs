@@ -49,11 +49,46 @@ const features = [
   },
 ];
 
+function killGroup(child, signal) {
+  if (!child.pid) return;
+  try {
+    process.kill(-child.pid, signal);
+  } catch {
+    try {
+      child.kill(signal);
+    } catch {
+      // すでに終了している
+    }
+  }
+}
+
+function stopApp(child) {
+  return new Promise((resolve) => {
+    if (child.exitCode !== null || child.signalCode !== null) {
+      resolve();
+      return;
+    }
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(killTimer);
+      resolve();
+    };
+    const killTimer = setTimeout(() => {
+      killGroup(child, "SIGKILL");
+      setTimeout(finish, 1000);
+    }, 2000);
+    child.once("exit", finish);
+    killGroup(child, "SIGTERM");
+  });
+}
+
 function startApp() {
   const child = spawn(
     "npx",
     ["vite", "--host", "127.0.0.1", "--port", String(port), "--strictPort"],
-    { cwd: process.cwd(), stdio: ["ignore", "pipe", "pipe"] },
+    { cwd: process.cwd(), stdio: ["ignore", "pipe", "pipe"], detached: true },
   );
   let logs = "";
   child.stdout.on("data", (chunk) => {
@@ -174,7 +209,8 @@ try {
   }
 } finally {
   await browser?.close().catch(() => {});
-  child.kill("SIGTERM");
+  await stopApp(child);
+  child.unref();
   await writeFile(join(evidenceDir, "report.json"), JSON.stringify(results, null, 2));
 }
 
@@ -186,5 +222,6 @@ for (const item of results) {
   if (item.error) console.log(`    ${item.error}`);
 }
 
-if (results.length !== features.length || failed.length > 0) process.exit(1);
-console.log("verify ok");
+const exitCode = results.length !== features.length || failed.length > 0 ? 1 : 0;
+if (exitCode === 0) console.log("verify ok");
+process.exit(exitCode);
