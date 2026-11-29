@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { stripVTControlCharacters } from "node:util";
 import { chromium } from "playwright";
 
 const nodeMajor = Number(process.versions.node.split(".")[0]);
@@ -66,7 +67,7 @@ function startApp() {
       reject(new Error(`アプリが起動しない\n${logs}`));
     }, 20000);
     const tick = () => {
-      if (logs.includes("Local:")) {
+      if (stripVTControlCharacters(logs).includes("Local:")) {
         clearTimeout(timer);
         resolve();
         return;
